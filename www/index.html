@@ -1,11 +1,417 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Downloader Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f1f5f9;
+  color: #172033;
+}
+
+header {
+  background: #101827;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 23px;
+}
+
+header p {
+  color: #aabbd1;
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 15px #0000000b;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d5dce6;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #2563eb;
+}
+
+button {
+  border: none;
+  padding: 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary {
+  background: #2563eb;
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.secondary {
+  background: #e8efff;
+  color: #1d4ed8;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.platform {
+  border: 1px solid #e2e8f0;
+  padding: 15px 5px;
+  text-align: center;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.platform span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.platform small {
+  font-weight: bold;
+}
+
+.result {
+  background: #eff6ff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+  display: none;
+  overflow-wrap: anywhere;
+}
+
+.history-item {
+  border-bottom: 1px solid #eee;
+  padding: 12px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.history-item a {
+  color: #2563eb;
+}
+
+.note {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media(max-width: 500px) {
+  .platforms {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+</style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+
+<body>
+
+<header>
+  <h1>⬇ MEDIA DOWNLOADER HUB</h1>
+  <p>All Media Link Manager | Version 1.0</p>
+</header>
+
+<div class="container">
+
+  <section class="card">
+    <h2>Masukkan Link Media</h2>
+
+    <input
+      type="url"
+      id="mediaURL"
+      placeholder="Tempel link video atau musik..."
+    >
+
+    <button class="primary" onclick="checkLink()">
+      PERIKSA LINK
+    </button>
+
+    <div class="result" id="result"></div>
+  </section>
+
+  <section class="card">
+    <h2>Platform Tersedia</h2>
+
+    <div class="platforms">
+      <div class="platform">
+        <span>🎵</span>
+        <small>TikTok</small>
+      </div>
+
+      <div class="platform">
+        <span>▶️</span>
+        <small>YouTube</small>
+      </div>
+
+      <div class="platform">
+        <span>📸</span>
+        <small>Instagram</small>
+      </div>
+
+      <div class="platform">
+        <span>📘</span>
+        <small>Facebook</small>
+      </div>
+
+      <div class="platform">
+        <span>🧵</span>
+        <small>Threads</small>
+      </div>
+
+      <div class="platform">
+        <span>🎧</span>
+        <small>Spotify</small>
+      </div>
+
+      <div class="platform">
+        <span>𝕏</span>
+        <small>X Twitter</small>
+      </div>
+
+      <div class="platform">
+        <span>📌</span>
+        <small>Pinterest</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Riwayat Tautan</h2>
+    <div id="history">
+      <p class="note">Belum ada riwayat.</p>
+    </div>
+
+    <button class="secondary"
+      onclick="clearHistory()">
+      Hapus Riwayat
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>Informasi Aplikasi</h2>
+    <p class="note">
+      Aplikasi ini membantu mengenali dan mengelola
+      tautan media. Pengunduhan konten mengikuti
+      fitur resmi masing-masing platform.
+
+      Video YouTube dan musik Spotify tidak diekspor
+      sebagai file bebas melalui aplikasi ini.
+      Gunakan fitur offline resmi Spotify untuk musik.
+      Pastikan memiliki izin sebelum menyimpan atau
+      menggunakan ulang konten orang lain.
+    </p>
+  </section>
+
+</div>
+
+<footer>
+  MEDIA DOWNLOADER HUB © 2026
+  <br>Developed for All Media Users
+</footer>
+
+<script>
+
+const platforms = {
+  "tiktok.com": "TikTok",
+  "youtube.com": "YouTube",
+  "youtu.be": "YouTube",
+  "instagram.com": "Instagram",
+  "facebook.com": "Facebook",
+  "fb.watch": "Facebook",
+  "threads.net": "Threads",
+  "spotify.com": "Spotify",
+  "x.com": "X (Twitter)",
+  "twitter.com": "X (Twitter)",
+  "pinterest.com": "Pinterest"
+};
+
+function detectPlatform(url) {
+  const hostname = new URL(url).hostname
+    .toLowerCase().replace(/^www\./, "");
+
+  return Object.entries(platforms).find(
+    ([domain]) =>
+      hostname === domain ||
+      hostname.endsWith("." + domain)
+  )?.[1] || null;
+}
+
+function checkLink() {
+  const input = document.getElementById("mediaURL");
+  const result = document.getElementById("result");
+  const value = input.value.trim();
+
+  result.style.display = "block";
+
+  let url;
+
+  try {
+    url = new URL(value);
+
+    if (!["https:", "http:"].includes(url.protocol)) {
+      throw new Error("Protokol tidak valid");
+    }
+  } catch {
+    result.innerHTML =
+      "❌ Link tidak valid. Masukkan URL yang benar.";
+    return;
+  }
+
+  const platform = detectPlatform(value);
+
+  if (!platform) {
+    result.innerHTML =
+      "⚠️ Platform belum dikenali.";
+    return;
+  }
+
+  result.innerHTML = `
+    <h3>✅ Platform Ditemukan</h3>
+    <p>Platform: <b>${platform}</b></p>
+    <p class="note">Tautan berhasil diperiksa.</p>
+    <br>
+    <button class="primary"
+      onclick="openMedia()">
+      BUKA PLATFORM RESMI
+    </button>
+    <button class="secondary"
+      onclick="copyLink()">
+      SALIN LINK
+    </button>
+  `;
+
+  saveHistory(platform, value);
+}
+
+function openMedia() {
+  const url = document.getElementById("mediaURL").value;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function copyLink() {
+  const url = document.getElementById("mediaURL").value;
+
+  navigator.clipboard.writeText(url)
+    .then(() => alert("Link berhasil disalin!"))
+    .catch(() => alert("Gagal menyalin link."));
+}
+
+function saveHistory(platform, url) {
+  let history = JSON.parse(
+    localStorage.getItem("mediaHistory") || "[]"
+  );
+
+  history.unshift({
+    platform,
+    url,
+    date: new Date().toLocaleString("id-ID")
+  });
+
+  history = history.slice(0, 30);
+
+  localStorage.setItem(
+    "mediaHistory",
+    JSON.stringify(history)
+  );
+
+  showHistory();
+}
+
+function showHistory() {
+  const history = JSON.parse(
+    localStorage.getItem("mediaHistory") || "[]"
+  );
+
+  const area = document.getElementById("history");
+
+  if (history.length === 0) {
+    area.innerHTML =
+      '<p class="note">Belum ada riwayat.</p>';
+    return;
+  }
+
+  area.innerHTML = history.map(item => `
+    <div class="history-item">
+      <b>${item.platform}</b>
+      <p>${item.date}</p>
+      <a href="${escapeHTML(item.url)}"
+         target="_blank"
+         rel="noopener noreferrer">
+         Buka tautan
+      </a>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function clearHistory() {
+  if (confirm("Hapus semua riwayat?")) {
+    localStorage.removeItem("mediaHistory");
+    showHistory();
+  }
+}
+
+showHistory();
+
+</script>
+
 </body>
 </html>
